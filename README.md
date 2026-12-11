@@ -8,6 +8,8 @@ repository. It shares no history with `main`, and `main` was not changed.
   float32 alphas stored losslessly as greyscale PNGs, plus test-set statistics
 - `icons/`, `manifest.webmanifest`, `sw.js` – home-screen icon and offline support
 
-The glass effect is plain CSS (backdrop-filter), with no third-party code.
+The tab bar glass is plain CSS. The three buttons on the drawing box use
+[simple-liquid-glass](https://github.com/lucaperullo/simple-liquid-glass) 6.0.0 (MIT),
+loaded from jsDelivr with a pinned integrity hash, to refract the drawing live.
 
 To remove the app, delete the `gh-pages` branch.
