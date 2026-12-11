@@ -13,6 +13,11 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/app-icon-180.png">
+<!-- launch screens: a picture of the first frame, so the app appears the instant it is tapped -->
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="splash/iphone-393x852-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="splash/iphone-393x852-light.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="splash/iphone-390x844-dark.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="splash/iphone-390x844-light.png">
 <link rel="icon" href="icons/app-icon-192.png">
 <!-- Refraction for the three pad buttons: simple-liquid-glass 6.0.0 (MIT, github.com/lucaperullo/simple-liquid-glass), pinned with an integrity hash. Without it the CSS glass is used. -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/simple-liquid-glass@6.0.0/dist/web-component.esm.js" integrity="sha384-2UmU4R2xusHCXD0rsGYE3sVHQXiJbDESuL+DfqfO+R0ZkGT7/vyLMwcv2xuBWmTS" crossorigin="anonymous"></script>
@@ -76,14 +81,15 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:22px 0 8px}
 .lg{position:absolute;inset:0;display:block;border-radius:inherit;pointer-events:none;z-index:0}
 .lg:not(:defined){display:none}
 .glass:has(>.lg:defined)::before,.glass:has(>.lg:defined)::after,.glass:has(>.lg:defined)>.gband{display:none}
-.gbtn.glass:active:not(:disabled){transform:scale(1.14);transition-duration:.12s}
+.gbtn.glass{transition:none;will-change:transform;touch-action:none}
 .gbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);cursor:pointer;padding:0;font:inherit}
 .gbtn svg{width:22px;height:22px;position:relative;z-index:1;filter:drop-shadow(0 0 1.2px var(--card)) drop-shadow(0 0 1.2px var(--card))}
-.gbtn:active{transform:scale(.92)}
 .gbtn:disabled{opacity:.35}
 .gbtn:focus-visible,.tab:focus-visible,.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tabbar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(calc(100% - 28px),440px);height:64px;border-radius:32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;z-index:5}
-.lens{position:absolute;z-index:1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:28px;background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.12));-webkit-backdrop-filter:blur(3px) saturate(200%) brightness(1.06);backdrop-filter:blur(3px) saturate(200%) brightness(1.06);box-shadow:inset 0 1px .5px var(--spec),inset 0 -1px .5px var(--rim),inset 0 0 10px var(--glow);will-change:transform}
+.lens{position:absolute;z-index:1;transition:box-shadow .2s,background-color .2s;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:28px;background:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.12));-webkit-backdrop-filter:blur(3px) saturate(200%) brightness(1.06);backdrop-filter:blur(3px) saturate(200%) brightness(1.06);box-shadow:inset 0 1px .5px var(--spec),inset 0 -1px .5px var(--rim),inset 0 0 10px var(--glow);will-change:transform}
+.tabbar{touch-action:none}
+.lens.held{background:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.18));box-shadow:inset 0 1px .5px var(--spec),inset 0 -1px .5px var(--rim),inset 0 0 14px var(--glow),0 6px 18px rgba(0,0,0,.18)}
 .tab{position:relative;z-index:2;border:0;background:none;color:var(--ink);display:grid;justify-items:center;align-content:center;gap:2px;font:600 10px/1 -apple-system,system-ui,sans-serif;cursor:pointer;padding:0;border-radius:28px}
 .tab svg{width:24px;height:24px}
 .tab.on{color:var(--blue)}
@@ -117,7 +123,7 @@ button.th{border:0;padding:0;background:none;font:inherit;cursor:pointer}
 .seg button{border:0;background:none;color:var(--ink);font:600 15px/1 -apple-system,system-ui,sans-serif;min-height:36px;border-radius:9px;cursor:pointer;padding:0}
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .retry{margin-top:8px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--blue);color:#fff;font:600 16px/1 -apple-system,system-ui,sans-serif}
-.load{height:3px;background:var(--fill);border-radius:2px;overflow:hidden;margin-top:6px}
+.load{opacity:0;transition:opacity .3s;height:3px;background:var(--fill);border-radius:2px;overflow:hidden;margin-top:6px}
 .load i{display:block;height:100%;width:0;background:var(--blue);transition:width .1s}
 @media(prefers-reduced-motion:reduce){.ring.on path{animation:none;stroke-dashoffset:0}.mini i,.load i{transition:none}.pages{scroll-behavior:auto}}
 </style>
@@ -127,7 +133,7 @@ button.th{border:0;padding:0;background:none;font:inherit;cursor:pointer}
 <div class="pages" id="pages">
 
 <section class="page" id="p-draw" aria-label="Draw">
-  <div><h1>Draw a digit</h1><p class="sub" id="status">Loading the model…</p></div>
+  <div><h1>Draw a digit</h1><p class="sub" id="status">wLS-SVM · 10,000 training digits · 97.67% on test</p></div>
   <div class="padbox"><div class="pad" id="pad"><canvas id="ink"></canvas><div class="hint" id="hint">Write one digit, 0 to 9</div>
     <div class="padtools">
       <button class="gbtn glass" id="dice" aria-label="Random test digit" disabled><span class="gband" aria-hidden="true"></span><liquid-glass class="lg" renderer="webgl" backdrop-selector="#ink" radius="22" max-scale="2" lens-profile="player" strength="0.22" dispersion="12" blur="1.5" frost="0.25"></liquid-glass><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg></button>
@@ -208,15 +214,47 @@ const TABS=[['Draw','<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'],
 let M=null,ST=null,T=null,strokes=[],cur=null,test=null,last=null,page=0,whyDirty=true,lean=0;
 const x=new Float32Array(784);
 
+/* ---------- springs: a damped spring per value, run only while something moves ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function spring(init,apply,k=520,c=26){
+  const v={...init},vel={},t={...init};for(const n in v)vel[n]=0;let raf=0,last=0,rest=null;
+  const frame=now=>{const dt=Math.min(1/30,last?(now-last)/1000:1/60);last=now;let moving=false;
+    for(const n in v){vel[n]+=(k*(t[n]-v[n])-c*vel[n])*dt;v[n]+=vel[n]*dt;if(Math.abs(vel[n])>.002||Math.abs(t[n]-v[n])>.002)moving=true;else{v[n]=t[n];vel[n]=0}}
+    apply(v);if(moving)raf=requestAnimationFrame(frame);else{raf=0;last=0;const r=rest;rest=null;r&&r()}};
+  return{v,set(to,now,onRest){Object.assign(t,to);if(onRest)rest=onRest;if(now||RM.matches){Object.assign(v,to);for(const n in to)vel[n]=0;apply(v);if(!raf&&rest){const r=rest;rest=null;r()}return}if(!raf){last=0;raf=requestAnimationFrame(frame)}},get busy(){return!!raf}};
+}
+const rubber=(d,R)=>R*(1-1/(d/R*.55+1)); // resistance that grows the further you pull, like iOS overscroll
+
 /* ---------- tab bar with sliding glass lens ---------- */
 const pages=$('pages'),lens=$('lens'),bar=$('tabbar');
 bar.insertAdjacentHTML('beforeend',TABS.map(([t,ic],i)=>`<button class="tab${i?'':' on'}" data-i="${i}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${t}</button>`).join(''));
 const tabs=[...bar.querySelectorAll('.tab')];
-tabs.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+const lensSp=spring({x:0,st:1,sx:1,sy:1},v=>lens.style.transform=`translateX(${v.x}px) scale(${v.sx*v.st},${v.sy})`,420,24);
+let held=false,dragging=false,settling=false,bx0=0,lastX=0,lastT=0,swallow=false;
+const itemW=()=>(bar.clientWidth-8)/5,markTab=i=>tabs.forEach((b,k)=>b.classList.toggle('on',k===i));
+/* Press anywhere on the bar: the lens swells. Drag: it follows the finger, stretching with speed. Let go: it springs to the nearest tab. */
+bar.addEventListener('pointerdown',e=>{held=true;dragging=false;bx0=e.clientX;lastX=lensSp.v.x;lastT=e.timeStamp;lens.classList.add('held');lensSp.set({sx:1.12,sy:1.16})});
+bar.addEventListener('pointermove',e=>{
+  if(!held)return;
+  if(!dragging){if(Math.abs(e.clientX-bx0)<8)return;dragging=true;bar.setPointerCapture(e.pointerId)}
+  const r=bar.getBoundingClientRect(),w=itemW();let x=e.clientX-r.left-4-w/2;
+  const over=x<0?x:x>4*w?x-4*w:0;x=Math.max(0,Math.min(4*w,x))+Math.sign(over)*rubber(Math.abs(over),14);
+  const vx=(x-lastX)/Math.max(8,e.timeStamp-lastT);lastX=x;lastT=e.timeStamp;
+  lensSp.set({x,st:1+Math.min(.35,Math.abs(vx)*.25)});markTab(Math.round(Math.max(0,Math.min(4*w,x))/w));
+});
+const barUp=()=>{
+  if(!held)return;held=false;lens.classList.remove('held');
+  if(dragging){dragging=false;swallow=true;const i=Math.max(0,Math.min(4,Math.round(lensSp.v.x/itemW())));settling=true;
+    lensSp.set({x:i*itemW(),st:1,sx:1,sy:1},false,()=>{settling=false;markTab(page)});go(i);if(i===page)markTab(i)}
+  else lensSp.set({sx:1,sy:1});
+};
+bar.addEventListener('pointerup',barUp);bar.addEventListener('pointercancel',barUp);
+bar.addEventListener('click',e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault()}},true);
+tabs.forEach(b=>b.onclick=()=>{swallow=false;go(+b.dataset.i)});
 function go(i,smooth=true){pages.scrollTo({left:i*pages.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})}
 pages.addEventListener('scroll',()=>{
   const f=pages.scrollLeft/pages.clientWidth,w=(bar.clientWidth-8)/5;
-  lens.style.transform=`translateX(${Math.max(0,Math.min(4,f))*w}px) scaleX(${1+.18*Math.sin(Math.PI*(f%1))})`;
+  if(!held&&!settling)lensSp.set({x:Math.max(0,Math.min(4,f))*w,st:1+.18*Math.sin(Math.PI*(f%1))},true);
   const i=Math.round(f);if(i!==page){page=i;tabs.forEach((b,k)=>b.classList.toggle('on',k===i));if(i===1&&whyDirty)renderWhy()}
 },{passive:true});
 const pagesRO=new ResizeObserver(()=>{pages.scrollLeft=page*pages.clientWidth;sizePad()});pagesRO.observe(pages);
@@ -240,6 +278,21 @@ pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
 $('undo').onclick=()=>{strokes.pop();refresh()};
 $('clear').onclick=()=>{strokes=[];test=null;refresh()};
 $('dice').onclick=()=>openTest(Math.floor(Math.random()*T.count));
+/* Glass buttons: press and they swell; pull and they lean toward the finger and stretch along the pull, with growing
+   resistance; let go and they spring back with a little wobble. A pull past 26px cancels the tap, as on iOS. */
+for(const b of document.querySelectorAll('.gbtn')){
+  const sp=spring({x:0,y:0,sx:1,sy:1},v=>b.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.sx},${v.sy})`,480,20);
+  let on=false,x0=0,y0=0,far=0,cancel=false;
+  b.addEventListener('pointerdown',e=>{if(b.disabled)return;e.stopPropagation();on=true;far=0;x0=e.clientX;y0=e.clientY;b.setPointerCapture(e.pointerId);sp.set({sx:1.2,sy:1.2})});
+  b.addEventListener('pointermove',e=>{
+    if(!on)return;const dx=e.clientX-x0,dy=e.clientY-y0,d=Math.hypot(dx,dy);far=Math.max(far,d);if(d<.5)return;
+    const r=rubber(d,30),s=Math.min(.28,d/200),ux=Math.abs(dx)/d,uy=Math.abs(dy)/d;
+    sp.set({x:dx/d*r,y:dy/d*r,sx:1.2*(1+s*(ux-.55*uy)),sy:1.2*(1+s*(uy-.55*ux))});
+  });
+  const up=()=>{if(!on)return;on=false;cancel=far>26;sp.set({x:0,y:0,sx:1,sy:1})};
+  b.addEventListener('pointerup',up);b.addEventListener('pointercancel',()=>{up();cancel=true});
+  b.addEventListener('click',e=>{if(cancel){cancel=false;e.stopImmediatePropagation();e.preventDefault()}},true);
+}
 function openTest(k){test={k,id:T.ids[k],label:T.labels[k],px:T.px.subarray(k*784,k*784+784)};strokes=[];refresh()}
 function refresh(){hint.style.opacity=(strokes.length||test)?0:1;whyDirty=true;paint();schedule()}
 
@@ -284,7 +337,7 @@ function update(){
   $('undo').disabled=!strokes.length;$('clear').disabled=!has;
   if(!has||!M||!prep()){
     last=null;$('big').textContent='?';$('ring').classList.remove('on');lastWin=-1;
-    $('verdict').innerHTML=M?'<b>Waiting for a digit.</b><small>It answers as you draw.</small>':'<b>Loading the model.</b><small>You can start drawing now.</small>';
+    $('verdict').innerHTML=M||!has?'<b>Waiting for a digit.</b><small>It answers as you draw.</small>':'<b>Reading…</b><small>The model is still waking up.</small>';
     for(let d=0;d<10;d++){const e=$('m'+d);e.className='';e.querySelector('i').style.height='0'}
     if(page===1)renderWhy();return;
   }
@@ -338,7 +391,7 @@ function renderStats(){
   const g=$('gallery');g.replaceChildren();for(let k=0;k<ST.tests.misses;k++){const b=thumb(T.px.subarray(k*784,k*784+784),`${T.labels[k]}→${ST.tests.pred[k]}`,'','miss',true);b.setAttribute('aria-label',`Test digit labelled ${T.labels[k]}, read as ${ST.tests.pred[k]}`);b.onclick=()=>{openTest(k);go(0)};g.append(b)}
   const n=M.n,A=M.alpha;let amax=0;for(let i=0;i<10*n;i++)amax=Math.max(amax,Math.abs(A[i]));
   const maxSum=Math.max(...ST.alphaSum.map(Math.abs));
-  $('params').innerHTML=[['Training digits',`${n.toLocaleString()}, 1,000 per class`],['Kernel','RBF, exp(−γ‖x − xᵢ‖²)'],['γ',M.gamma],['λ','0.0001'],['Re-weighting','Vᵢᵢ⁻¹ = eᵢ² + 10⁻⁶ until stable'],['Stored numbers',`${(n*794/1e6).toFixed(2)} million`],['Σα per classifier',`0 to within ${maxSum.toExponential(0)}`],['Largest |α|',amax.toFixed(2)],['Source','wlssvm_model_10k.npz'],['App version','4']].map(([a,b])=>`<div><span>${a}</span><span class="num">${esc(b)}</span></div>`).join('');
+  $('params').innerHTML=[['Training digits',`${n.toLocaleString()}, 1,000 per class`],['Kernel','RBF, exp(−γ‖x − xᵢ‖²)'],['γ',M.gamma],['λ','0.0001'],['Re-weighting','Vᵢᵢ⁻¹ = eᵢ² + 10⁻⁶ until stable'],['Stored numbers',`${(n*794/1e6).toFixed(2)} million`],['Σα per classifier',`0 to within ${maxSum.toExponential(0)}`],['Largest |α|',amax.toFixed(2)],['Source','wlssvm_model_10k.npz'],['App version','5']].map(([a,b])=>`<div><span>${a}</span><span class="num">${esc(b)}</span></div>`).join('');
   $('seg').innerHTML=[...Array(10).keys()].map(d=>`<button data-d="${d}"${d===lean?' class="on"':''}>${d}</button>`).join('');
   $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;lean=+b.dataset.d;[...$('seg').children].forEach(c=>c.classList.toggle('on',c===b));renderLean()};
   renderLean();
@@ -379,10 +432,11 @@ async function pngBytes(png,len){
 }
 let failed=false;
 async function boot(){
+  const t0=performance.now();
   try{
     const [mj,sj]=await Promise.all([get('model/meta.json'),get('model/stats.json')]);
     const meta=JSON.parse(new TextDecoder().decode(mj));ST=JSON.parse(new TextDecoder().decode(sj));
-    let got=0;const tb=k=>{if(failed)return;got+=k;$('meter').style.width=Math.min(100,got/meta.bytes*100)+'%';$('status').textContent=`Loading the model: ${(got/1048576).toFixed(1)} of ${(meta.bytes/1048576).toFixed(1)} MB`};
+    let got=0;const slow=()=>performance.now()-t0>900,tb=k=>{if(failed)return;got+=k;if(!slow())return;$('loadbar').style.opacity=1;$('meter').style.width=Math.min(100,got/meta.bytes*100)+'%';$('status').textContent=`Loading the model: ${(got/1048576).toFixed(1)} of ${(meta.bytes/1048576).toFixed(1)} MB`};
     const unpack=async f=>{const out=await pngBytes(await get('model/'+f.file,tb),f.len);let sum=0;for(let i=0;i<f.len;i++)sum=(sum+out[i]*(i%251+1))%2147483648;if(sum!==f.sum)throw new Error(`checksum failed for ${f.file}`);return out};
     const [Xb,Ab,Tb]=await Promise.all([unpack(meta.files.X),unpack(meta.files.alpha),unpack(meta.files.tests)]);
     const n=meta.n,q=new Float32Array(n);for(let i=0;i<n;i++){let s=0;const o=i*784;for(let j=0;j<784;j++){const v=Xb[o+j];if(v)s+=v*v}q[i]=s/65025}
